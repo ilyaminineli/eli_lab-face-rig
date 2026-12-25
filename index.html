@@ -99,9 +99,7 @@ const defaults={gazeX:0,gazeY:0,blink:0,brow:0,mouthOpen:0,smile:0,tilt:0};
 function setVal(id,v){$(id).value=v;$(id).dispatchEvent(new Event("input"))}
 function apply(){
 const gx=+$("gazeX").value,gy=+$("gazeY").value,bl=+$("blink").value/100,br=+$("brow").value,op=+$("mouthOpen").value/100,sm=+$("smile").value,tilt=+$("tilt").value;
-$("eyeL").setAttribute("transform","translate("+gx+" "+gy+")");$("eyeR").setAttribute("transform","translate("+gx+" "+gy+")");
-document.querySelectorAll(".eyeWhite").forEach(el=>el.setAttribute("transform","scale(1 "+Math.max(.06,1-bl)+")"));
-document.querySelectorAll("#eyeL .iris,#eyeR .iris,#eyeL .pupil,#eyeR .pupil").forEach(el=>el.setAttribute("transform","translate("+gx+" "+gy+")"));
+$("eyeL").setAttribute("transform","translate("+gx+" "+gy+") translate(0 263) scale(1 "+Math.max(.06,1-bl)+") translate(0 -263)");$("eyeR").setAttribute("transform","translate("+gx+" "+gy+") translate(0 263) scale(1 "+Math.max(.06,1-bl)+") translate(0 -263)");
 $("browL").setAttribute("transform","translate(0 "+(-br*.75)+")");$("browR").setAttribute("transform","translate(0 "+(-br*.75)+")");
 $("browL").setAttribute("d","M174 "+(226+br*.35)+" Q202 "+(208-br*.7)+" 231 "+(221+br*.35));
 $("browR").setAttribute("d","M269 "+(221+br*.35)+" Q299 "+(208-br*.7)+" 326 "+(226+br*.35));
