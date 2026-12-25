@@ -15,7 +15,7 @@
 <header class="top"><div class="brand">ELI_LAB<small>FACE RIG / BROWSER INSTRUMENT</small></div><div class="topmeta">2D PUPPET · SVG GEOMETRY<br>BUILD 0.2.0 / REFERENCE-LED</div></header>
 <main class="workspace">
 <section class="stage">
-<div class="stagehead"><span>01 / Live viewport</span><div class="viewtabs"><button class="active" data-view="front">FRONT</button><button data-view="three">¾ VIEW</button><button data-view="side">SIDE</button></div></div>
+<div class="stagehead"><span>01 / Live viewport</span><div class="viewtabs"><button class="active" data-view="front">FRONT</button><button data-view="three" disabled title="Three-quarter geometry is the next build pass">¾ VIEW</button><button data-view="side" disabled title="Profile geometry is the next build pass">SIDE</button></div></div>
 <div class="canvas">
 <svg id="puppet" viewBox="0 0 500 620" role="img" aria-label="Editable androgynous character face puppet">
 <defs>
@@ -51,7 +51,7 @@
 <g id="mouth"><path id="upperLip" d="M211 377 Q230 371 249 376 Q269 371 289 377 Q270 386 250 384 Q230 386 211 377Z" fill="#9f6f68" stroke="#493934" stroke-width="2"/><path id="lowerLip" d="M211 378 Q250 392 289 378 Q279 401 250 402 Q221 401 211 378Z" fill="#bd8d83" stroke="#493934" stroke-width="2"/><path d="M215 379 Q250 384 285 379" fill="none" stroke="#513b36" stroke-width="2"/></g>
 </g>
 <!-- hair front / parted layers -->
-<path fill="#342b28" stroke="#211e1c" stroke-width="3" d="M105 263 Q82 126 174 58 Q228 21 280 43 Q343 42 381 111 Q347 88 315 93 Q278 97 250 137 Q225 106 187 111 Q140 119 122 180Z"/>
+<path id="hairFront" fill="#342b28" stroke="#211e1c" stroke-width="3" d="M105 263 Q82 126 174 58 Q228 21 280 43 Q343 42 381 111 Q347 88 315 93 Q278 97 250 137 Q225 106 187 111 Q140 119 122 180Z"/>
 <path fill="#403430" stroke="#211e1c" stroke-width="2.5" d="M106 259 Q111 153 173 92 Q208 59 250 70 Q221 88 205 130 Q174 159 161 207 Q145 243 146 304 L135 373 Q104 351 106 259Z"/>
 <path fill="#403430" stroke="#211e1c" stroke-width="2.5" d="M250 70 Q316 49 365 112 Q390 150 390 245 Q385 302 367 360 L354 305 Q359 220 332 162 Q306 117 250 70Z"/>
 <path d="M126 174 Q177 77 249 76 Q313 75 364 146 M145 212 Q172 133 235 101 M264 96 Q326 104 355 181" fill="none" stroke="#5a4941" stroke-width="5" stroke-linecap="round" opacity=".8"/>
@@ -105,10 +105,10 @@ document.querySelectorAll("#eyeL .iris,#eyeR .iris,#eyeL .pupil,#eyeR .pupil").f
 $("browL").setAttribute("transform","translate(0 "+(-br*.75)+")");$("browR").setAttribute("transform","translate(0 "+(-br*.75)+")");
 $("browL").setAttribute("d","M174 "+(226+br*.35)+" Q202 "+(208-br*.7)+" 231 "+(221+br*.35));
 $("browR").setAttribute("d","M269 "+(221+br*.35)+" Q299 "+(208-br*.7)+" 326 "+(226+br*.35));
-$("mouth").setAttribute("transform","translate(0 "+(-sm*.65)+") scale(1 "+(1+op*1.8)+")");
+$("mouth").setAttribute("transform","translate(0 "+(-sm*.65)+") translate(0 388) scale(1 "+(1+op*1.8)+") translate(0 -388)");
 $("headRig").setAttribute("transform","rotate("+tilt+" 250 310)");
 $("glasses").style.display=$("showGlasses").checked?"":"none";
-document.querySelectorAll("#hairFront").forEach(el=>el.style.display=$("showHair").checked?"":"none");
+$("hairFront").style.display=$("showHair").checked?"":"none";
 $("gazeXOut").textContent=gx;$("gazeYOut").textContent=gy;$("blinkOut").textContent=Math.round(bl*100)+"%";$("browOut").textContent=br;$("mouthOpenOut").textContent=Math.round(op*100)+"%";$("smileOut").textContent=sm;$("tiltOut").textContent=tilt+"°";
 }
 ids.forEach(id=>$(id).addEventListener("input",apply));
@@ -118,7 +118,7 @@ function preset(name){ids.forEach(id=>setVal(id,defaults[id]));Object.entries(pr
 $("presets").addEventListener("click",e=>{const b=e.target.closest("[data-preset]");if(b)preset(b.dataset.preset)});
 const visemes={rest:[0,0],A:[85,0],I:[25,7],U:[38,-5],E:[30,6],O:[72,-4],FV:[12,-2],L:[28,2],MBP:[0,0]};
 $("viseme").addEventListener("change",e=>{const v=visemes[e.target.value];setVal("mouthOpen",v[0]);setVal("smile",v[1])});
-document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===b));$("status").textContent="● VIEW SELECTED — "+b.dataset.view.toUpperCase()+" (GEOMETRY PASS NEXT)"}));
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===b));$("status").textContent="● FRONT RIG — OTHER ANGLES ARE PLANNED"}));
 $("showGuides").addEventListener("change",e=>{$("puppet").style.background=e.target.checked?"linear-gradient(90deg,transparent 49.8%,#35bac566 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#35bac566 50%,transparent 50.2%)":"none"});
 $("reset").addEventListener("click",()=>{preset("neutral");$("viseme").value="rest";$("showGlasses").checked=true;$("showHair").checked=true;apply();$("status").textContent="● RIG RESET"});
 $("export").addEventListener("click",()=>{const svg=$("puppet").cloneNode(true);svg.setAttribute("xmlns","http://www.w3.org/2000/svg");svg.querySelectorAll("[style]").forEach(el=>el.removeAttribute("style"));const blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="eli-lab-face-rig.svg";a.click();URL.revokeObjectURL(a.href);$("status").textContent="● SVG EXPORTED"});
