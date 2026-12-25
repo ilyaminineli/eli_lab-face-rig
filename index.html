@@ -15,55 +15,43 @@
 <header class="top"><div class="brand">ELI_LAB<small>FACE RIG / BROWSER INSTRUMENT</small></div><div class="topmeta">2D PUPPET · SVG GEOMETRY<br>BUILD 0.2.0 / REFERENCE-LED</div></header>
 <main class="workspace">
 <section class="stage">
-<div class="stagehead"><span>01 / Live viewport</span><div class="viewtabs"><button class="active" data-view="front">FRONT</button><button data-view="three" disabled title="Three-quarter geometry is the next build pass">¾ VIEW</button><button data-view="side" disabled title="Profile geometry is the next build pass">SIDE</button></div></div>
+<div class="stagehead"><span>01 / Live viewport</span><div class="viewtabs"><button class="active" data-view="front">FRONT</button><button data-view="three" disabled title="Three-quarter geometry is not yet authored">¾ VIEW</button><button data-view="side">SIDE</button></div></div>
 <div class="canvas">
-<svg id="puppet" viewBox="0 0 500 620" role="img" aria-label="Editable androgynous character face puppet">
-<defs>
-<clipPath id="faceClip"><path d="M120 185 Q120 104 250 91 Q380 104 380 185 L369 335 Q356 421 250 451 Q144 421 131 335Z"/></clipPath>
-</defs>
-<g id="headRig">
-<!-- hair silhouette behind head -->
-<path id="hairBack" fill="#342b28" stroke="#211e1c" stroke-width="3" d="M105 260 Q80 116 174 58 Q258 7 342 62 Q420 119 394 275 Q410 365 376 422 Q355 455 337 438 L350 368 Q321 422 287 443 Q250 459 213 442 Q164 422 143 375 L154 440 Q113 451 91 400 Q68 348 105 260Z"/>
-<!-- neck and clothing -->
-<path fill="#c99f8e" stroke="#302a27" stroke-width="3" d="M208 405 L207 492 L293 492 L291 405Z"/>
-<path fill="#171918" stroke="#292725" stroke-width="4" d="M120 476 Q166 450 207 454 L250 500 L293 454 Q338 450 380 476 L442 620H58Z"/>
-<path fill="#242624" stroke="#393a36" stroke-width="3" d="M120 476 L207 454 L250 500 L293 454 L380 476 L405 620H95Z"/>
-<path fill="none" stroke="#55534d" stroke-width="2" d="M207 455 L250 500 L293 455"/>
-<!-- ears -->
-<path fill="#d4ad9b" stroke="#342b28" stroke-width="3" d="M151 267 Q116 237 111 279 Q110 328 151 344Z M349 267 Q384 237 389 279 Q390 328 349 344Z"/>
-<path fill="none" stroke="#9b7567" stroke-width="3" d="M139 282 Q126 271 130 307 Q136 321 145 316 M361 282 Q374 271 370 307 Q364 321 355 316"/>
-<!-- face -->
-<path id="face" fill="#d9b5a2" stroke="#342b28" stroke-width="2.8" d="M143 179 C145 119 185 86 250 82 C315 86 355 119 357 179 L352 299 C348 365 313 414 250 438 C187 414 152 365 148 299Z"/>
-<!-- cheek and jaw shading -->
-<path fill="#b98f80" opacity=".22" d="M149 302 C169 365 202 404 250 423 C298 404 331 365 351 302 L344 350 C324 401 291 429 250 438 C209 429 176 401 156 350Z"/>
-<g id="features">
-<!-- brows -->
-<path id="browL" d="M176 225 Q202 210 230 222" fill="none" stroke="#493a34" stroke-width="8" stroke-linecap="round"/>
-<path id="browR" d="M270 222 Q298 210 324 225" fill="none" stroke="#493a34" stroke-width="10" stroke-linecap="round"/>
-<!-- eye whites -->
-<g id="eyeL"><path class="eyeWhite" d="M171 263 Q199 241 232 263 Q201 283 171 263Z" fill="#eee7df" stroke="#51423c" stroke-width="2.5"/><ellipse class="iris" cx="201" cy="263" rx="11" ry="13" fill="#777d70"/><ellipse class="pupil" cx="201" cy="264" rx="5.5" ry="8" fill="#292c27"/><circle cx="196" cy="256" r="3.5" fill="#f5f0e8"/><path d="M166 263 Q198 235 235 263" fill="none" stroke="#443832" stroke-width="3"/></g>
-<g id="eyeR"><path class="eyeWhite" d="M268 263 Q301 241 329 263 Q300 283 268 263Z" fill="#eee7df" stroke="#51423c" stroke-width="2.5"/><ellipse class="iris" cx="300" cy="263" rx="13" ry="16" fill="#777d70"/><ellipse class="pupil" cx="300" cy="264" rx="6" ry="9" fill="#292c27"/><circle cx="295" cy="256" r="3.5" fill="#f5f0e8"/><path d="M265 263 Q302 235 334 263" fill="none" stroke="#443832" stroke-width="3"/></g>
-<!-- nose -->
-<path d="M250 267 C247 300 238 325 231 336 C243 344 258 344 270 335" fill="none" stroke="#a47d6d" stroke-width="3" stroke-linecap="round"/>
-<path d="M231 336 Q250 345 269 335" fill="none" stroke="#6d5148" stroke-width="3"/>
-<path d="M238 339 Q243 342 247 339 M254 339 Q258 342 263 338" fill="none" stroke="#72544b" stroke-width="2"/>
-<!-- mouth -->
-<g id="mouth"><path id="upperLip" d="M218 378 Q235 373 250 377 Q266 373 282 378 Q267 385 250 383 Q233 385 218 378Z" fill="#9f6f68" stroke="#493934" stroke-width="2"/><path id="lowerLip" d="M218 379 Q250 389 282 379 Q273 394 250 395 Q227 394 218 379Z" fill="#bd8d83" stroke="#493934" stroke-width="2"/><path d="M220 380 Q250 384 280 380" fill="none" stroke="#513b36" stroke-width="2"/></g>
+<svg id="puppet" viewBox="0 0 500 620" role="img" aria-label="Editable androgynous face rig based on supplied front and profile references">
+<g id="frontView">
+  <path d="M250 35 C143 35 91 112 91 221 C91 293 111 365 143 420 C166 460 203 488 250 495 C297 488 334 460 357 420 C389 365 409 293 409 221 C409 112 357 35 250 35Z" fill="#d9b5a2" stroke="#342b28" stroke-width="3"/>
+  <path d="M105 240 C115 326 150 415 250 477 C350 415 385 326 395 240 C381 357 336 459 250 490 C164 459 119 357 105 240Z" fill="#a98273" opacity=".17"/>
+  <path d="M91 236 Q80 269 91 310 Q101 338 122 339 Q137 337 145 312 L139 265Z M409 236 Q420 269 409 310 Q399 338 378 339 Q363 337 355 312 L361 265Z" fill="#d2a998" stroke="#342b28" stroke-width="3"/>
+  <path d="M111 274 Q123 247 136 278 Q139 305 125 319 M389 274 Q377 247 364 278 Q361 305 375 319" fill="none" stroke="#9b7567" stroke-width="3"/>
+  <g id="frontFeatures">
+    <path id="browL" d="M145 235 Q183 208 229 233" fill="#493a34" stroke="#493a34" stroke-width="2"/>
+    <path id="browR" d="M271 233 Q317 208 355 235" fill="#493a34" stroke="#493a34" stroke-width="2"/>
+    <g id="eyeL"><path d="M142 278 Q183 245 231 278 Q186 309 142 278Z" fill="#eee7df" stroke="#51423c" stroke-width="3"/><ellipse cx="185" cy="278" rx="17" ry="20" fill="#777d70"/><ellipse cx="185" cy="279" rx="8" ry="11" fill="#292c27"/><circle cx="179" cy="270" r="4" fill="#f5f0e8"/><path d="M139 278 Q184 240 234 278" fill="none" stroke="#342b28" stroke-width="4"/></g>
+    <g id="eyeR"><path d="M269 278 Q317 245 358 278 Q314 309 269 278Z" fill="#eee7df" stroke="#51423c" stroke-width="3"/><ellipse cx="315" cy="278" rx="17" ry="20" fill="#777d70"/><ellipse cx="315" cy="279" rx="8" ry="11" fill="#292c27"/><circle cx="309" cy="270" r="4" fill="#f5f0e8"/><path d="M266 278 Q316 240 361 278" fill="none" stroke="#342b28" stroke-width="4"/></g>
+    <path d="M250 292 C247 326 237 353 226 369 Q250 383 274 369 Q263 352 260 292" fill="#c99f8e" opacity=".28" stroke="#a47d6d" stroke-width="3"/>
+    <path d="M226 369 Q250 382 274 369 Q263 386 250 386 Q237 386 226 369Z" fill="#987365" stroke="#6d5148" stroke-width="2"/>
+    <g id="mouth"><path d="M207 425 Q229 417 250 423 Q271 417 293 425 Q273 437 250 433 Q227 437 207 425Z" fill="#9f6f68" stroke="#493934" stroke-width="2"/><path d="M207 426 Q250 444 293 426 Q281 454 250 455 Q219 454 207 426Z" fill="#bd8d83" stroke="#493934" stroke-width="2"/><path d="M211 427 Q250 434 289 427" fill="none" stroke="#513b36" stroke-width="2"/></g>
+  </g>
+  <path d="M142 415 Q164 457 208 482 Q250 505 292 482 Q336 457 358 415" fill="none" stroke="#342b28" stroke-width="3"/>
+  <path d="M165 480 L165 566 Q250 604 335 566 L335 480" fill="#d9b5a2" stroke="#342b28" stroke-width="3"/>
+  <path d="M165 480 Q205 527 250 530 Q295 527 335 480" fill="#a98273" opacity=".18"/>
 </g>
-<!-- hair front / parted layers -->
-<path id="hairFront" fill="#342b28" stroke="#211e1c" stroke-width="3" d="M105 263 Q82 126 174 58 Q228 21 280 43 Q343 42 381 111 Q347 88 315 93 Q278 97 250 137 Q225 106 187 111 Q140 119 122 180Z"/>
-<path fill="#403430" stroke="#211e1c" stroke-width="2.5" d="M106 259 Q111 153 173 92 Q208 59 250 70 Q221 88 205 130 Q174 159 161 207 Q145 243 146 304 L135 373 Q104 351 106 259Z"/>
-<path fill="#403430" stroke="#211e1c" stroke-width="2.5" d="M250 70 Q316 49 365 112 Q390 150 390 245 Q385 302 367 360 L354 305 Q359 220 332 162 Q306 117 250 70Z"/>
-<path d="M126 174 Q177 77 249 76 Q313 75 364 146 M145 212 Q172 133 235 101 M264 96 Q326 104 355 181" fill="none" stroke="#5a4941" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-<path d="M249 77 Q253 111 250 158" fill="none" stroke="#201d1b" stroke-width="2" opacity=".7"/>
-<!-- glasses independent -->
-<g id="glasses" fill="none" stroke="#171d1d" stroke-width="7" stroke-linejoin="round">
-<path d="M151 247 Q196 232 239 247 L236 282 Q197 297 160 281Z"/>
-<path d="M261 247 Q304 232 349 247 L340 281 Q303 297 264 282Z"/>
-<path d="M239 255 Q250 247 261 255" stroke-width="6"/>
-<path d="M151 251 L132 245 M349 251 L369 245" stroke-width="5"/>
-<path d="M158 250 Q194 240 232 251 M268 251 Q306 240 342 250" stroke="#35bac5" stroke-width="2.5" opacity=".9"/>
-</g>
+<g id="profileView" style="display:none">
+  <path d="M246 38 C151 35 92 105 87 209 C84 283 105 340 137 385 C155 410 166 438 165 480 C164 524 151 565 132 589 L310 610 C291 581 293 542 307 514 C318 493 342 482 362 468 C385 451 393 428 390 405 C386 381 374 367 388 347 C400 330 427 308 437 286 C444 270 431 255 417 240 C402 224 392 210 397 194 C404 170 396 125 375 91 C346 49 298 38 246 38Z" fill="#d9b5a2" stroke="#342b28" stroke-width="3"/>
+  <path d="M137 385 Q169 427 221 449 Q280 474 357 459 Q332 490 305 513 Q287 541 293 604 L132 589 Q165 532 165 480 Q166 438 137 385Z" fill="#a98273" opacity=".28"/>
+  <path d="M175 310 Q144 274 130 304 Q119 341 157 365 Q178 377 192 354Z" fill="#d2a998" stroke="#342b28" stroke-width="3"/>
+  <path d="M164 319 Q143 310 146 337 Q153 354 171 355" fill="none" stroke="#9b7567" stroke-width="3"/>
+  <path d="M322 177 Q358 154 391 174 L398 191 Q359 181 322 195Z" fill="#493a34"/>
+  <path d="M325 220 Q360 201 396 219 Q367 238 329 230Z" fill="#eee7df" stroke="#51423c" stroke-width="3"/>
+  <ellipse cx="367" cy="220" rx="10" ry="14" fill="#777d70"/><ellipse cx="369" cy="221" rx="5" ry="8" fill="#292c27"/>
+  <path d="M321 220 Q360 196 399 216" fill="none" stroke="#342b28" stroke-width="4"/>
+  <path d="M397 235 Q405 266 425 286 Q439 300 425 313 Q414 325 394 327" fill="none" stroke="#a47d6d" stroke-width="3"/>
+  <path d="M395 327 Q412 320 427 325 Q418 338 399 338" fill="#987365" stroke="#6d5148" stroke-width="2"/>
+  <path d="M399 355 Q418 359 430 352 Q421 372 402 372" fill="#bd8d83" stroke="#493934" stroke-width="2"/>
+  <path d="M402 372 Q420 385 410 411 Q397 446 362 465 Q330 480 307 468 Q287 457 286 431" fill="none" stroke="#342b28" stroke-width="3"/>
+  <path d="M286 431 Q260 414 225 400 Q192 386 175 365" fill="none" stroke="#342b28" stroke-width="3"/>
+  <path d="M286 431 Q314 463 307 513 Q291 554 310 610" fill="#d9b5a2" stroke="#342b28" stroke-width="3"/>
+  <path d="M132 589 L310 610" fill="none" stroke="#342b28" stroke-width="3"/>
 </g>
 </svg>
 </div>
@@ -83,7 +71,7 @@
 <section class="group"><h2>04 / Head & accessories</h2>
 <div class="control"><label for="tilt">Head tilt</label><output id="tiltOut">0°</output><input id="tilt" type="range" min="-15" max="15" value="0"></div>
 <div class="toggle"><label for="showGlasses">Glasses / Wapalette × Miku</label><input id="showGlasses" type="checkbox" checked></div>
-<div class="toggle"><label for="showHair">Hair front layer</label><input id="showHair" type="checkbox" checked></div>
+
 <div class="toggle"><label for="showGuides">Construction guides</label><input id="showGuides" type="checkbox"></div>
 </section>
 <section class="group"><h2>05 / Lip sync</h2><select id="viseme"><option value="rest">Rest / closed</option><option value="A">A — open</option><option value="I">I — wide</option><option value="U">U — rounded</option><option value="E">E — spread</option><option value="O">O — round</option><option value="FV">F / V</option><option value="L">L</option><option value="MBP">M / B / P</option></select></section>
@@ -106,19 +94,19 @@ $("browR").setAttribute("d","M269 "+(221+br*.35)+" Q299 "+(208-br*.7)+" 326 "+(2
 $("mouth").setAttribute("transform","translate(0 "+(-sm*.65)+") translate(0 388) scale(1 "+(1+op*1.8)+") translate(0 -388)");
 $("headRig").setAttribute("transform","rotate("+tilt+" 250 310)");
 $("glasses").style.display=$("showGlasses").checked?"":"none";
-$("hairFront").style.display=$("showHair").checked?"":"none";
+
 $("gazeXOut").textContent=gx;$("gazeYOut").textContent=gy;$("blinkOut").textContent=Math.round(bl*100)+"%";$("browOut").textContent=br;$("mouthOpenOut").textContent=Math.round(op*100)+"%";$("smileOut").textContent=sm;$("tiltOut").textContent=tilt+"°";
 }
 ids.forEach(id=>$(id).addEventListener("input",apply));
-["showGlasses","showHair"].forEach(id=>$(id).addEventListener("change",apply));
+["showGlasses"].forEach(id=>$(id).addEventListener("change",apply));
 const presets={neutral:{},smile:{smile:5,mouthOpen:5},sad:{brow:-5,smile:-5},angry:{brow:8,smile:-2},surprise:{brow:-8,mouthOpen:65},blink:{blink:100}};
 function preset(name){ids.forEach(id=>setVal(id,defaults[id]));Object.entries(presets[name]).forEach(([id,v])=>setVal(id,v));document.querySelectorAll("[data-preset]").forEach(b=>b.classList.toggle("active",b.dataset.preset===name))}
 $("presets").addEventListener("click",e=>{const b=e.target.closest("[data-preset]");if(b)preset(b.dataset.preset)});
 const visemes={rest:[0,0],A:[85,0],I:[25,7],U:[38,-5],E:[30,6],O:[72,-4],FV:[12,-2],L:[28,2],MBP:[0,0]};
 $("viseme").addEventListener("change",e=>{const v=visemes[e.target.value];setVal("mouthOpen",v[0]);setVal("smile",v[1])});
-document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===b));$("status").textContent="● FRONT RIG — OTHER ANGLES ARE PLANNED"}));
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{if(b.disabled)return;document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===b));$("frontView").style.display=b.dataset.view==="front"?"":"none";$("profileView").style.display=b.dataset.view==="side"?"":"none";$("status").textContent=b.dataset.view==="front"?"● FRONT RIG — LIVE CONTROLS":"● PROFILE REFERENCE VIEW — STATIC GEOMETRY"}));
 $("showGuides").addEventListener("change",e=>{$("puppet").style.background=e.target.checked?"linear-gradient(90deg,transparent 49.8%,#35bac566 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#35bac566 50%,transparent 50.2%)":"none"});
-$("reset").addEventListener("click",()=>{preset("neutral");$("viseme").value="rest";$("showGlasses").checked=true;$("showHair").checked=true;apply();$("status").textContent="● RIG RESET"});
+$("reset").addEventListener("click",()=>{preset("neutral");$("viseme").value="rest";$("showGlasses").checked=true;apply();$("status").textContent="● RIG RESET"});
 $("export").addEventListener("click",()=>{const svg=$("puppet").cloneNode(true);svg.setAttribute("xmlns","http://www.w3.org/2000/svg");svg.querySelectorAll("[style]").forEach(el=>el.removeAttribute("style"));const blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="eli-lab-face-rig.svg";a.click();URL.revokeObjectURL(a.href);$("status").textContent="● SVG EXPORTED"});
 apply();
 </script>
