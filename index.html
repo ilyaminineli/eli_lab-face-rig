@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e9e4dc">
+<title>ELI_LAB — Face Rig</title>
+<style>
+:root{color-scheme:light;--paper:#e9e4dc;--ink:#252522;--muted:#77736d;--line:#c9c2b8;--panel:#f1ede6;--cyan:#35bac5;--skin:#d9b5a2;--hair:#342b28}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto}.top{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line);gap:16px}.brand{font-weight:850;letter-spacing:.06em;font-size:22px}.brand small{display:block;font-size:10px;letter-spacing:.16em;font-weight:600;color:var(--muted)}.topmeta{font:11px ui-monospace,monospace;color:var(--muted);text-align:right}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;min-height:0}.stage{padding:22px;display:flex;flex-direction:column;min-width:0}.stagehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.canvas{position:relative;flex:1;min-height:560px;background:#e4ded5;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;background-image:linear-gradient(#cfc8be33 1px,transparent 1px),linear-gradient(90deg,#cfc8be33 1px,transparent 1px);background-size:24px 24px}.canvas:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#f1ede7aa,transparent 68%);pointer-events:none}.canvas svg{position:relative;height:min(78vh,760px);width:min(100%,680px);overflow:visible;filter:drop-shadow(0 14px 14px #3b30251a)}.side{border-left:1px solid var(--line);padding:18px;overflow:auto;background:var(--panel)}.group{padding:0 0 18px;margin-bottom:17px;border-bottom:1px solid var(--line)}.group h2{font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin:0 0 12px;color:var(--muted)}.control{display:grid;grid-template-columns:1fr auto;gap:7px 10px;align-items:center;margin:11px 0}.control label{font-size:12px}.control output{font:11px ui-monospace,monospace;color:var(--muted)}input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--cyan);margin:0}.toggle{display:flex;align-items:center;justify-content:space-between;padding:7px 0;font-size:12px}.toggle input{accent-color:var(--cyan);width:16px;height:16px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}.btn{border:1px solid var(--line);background:transparent;padding:8px 9px;text-align:left;font-size:11px;color:var(--ink)}.btn:hover,.btn.active{border-color:var(--ink);background:#fff9}.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}select{width:100%;padding:8px;background:transparent;border:1px solid var(--line);color:var(--ink)}.foot{border-top:1px solid var(--line);padding:10px 24px;display:flex;justify-content:space-between;color:var(--muted);font:10px ui-monospace,monospace;gap:12px}.status{color:#287f83}.viewtabs{display:flex;gap:5px}.viewtabs button{padding:5px 9px;border:1px solid var(--line);background:transparent;font-size:10px}.viewtabs button.active{background:var(--ink);color:var(--paper)}@media(max-width:850px){.workspace{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.group{min-width:0}.canvas{min-height:480px}.canvas svg{height:560px}.top{padding:14px}.stage{padding:12px}.foot{padding:9px 14px}}@media(max-width:540px){.side{grid-template-columns:1fr}.canvas{min-height:410px}.canvas svg{height:470px}.topmeta{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand">ELI_LAB<small>FACE RIG / BROWSER INSTRUMENT</small></div><div class="topmeta">2D PUPPET · SVG GEOMETRY<br>BUILD 0.2.0 / REFERENCE-LED</div></header>
+<main class="workspace">
+<section class="stage">
+<div class="stagehead"><span>01 / Live viewport</span><div class="viewtabs"><button class="active" data-view="front">FRONT</button><button data-view="three">¾ VIEW</button><button data-view="side">SIDE</button></div></div>
+<div class="canvas">
+<svg id="puppet" viewBox="0 0 500 620" role="img" aria-label="Editable androgynous character face puppet">
+<defs>
+<clipPath id="faceClip"><path d="M145 185 Q145 104 250 91 Q355 104 355 185 L348 335 Q340 421 250 451 Q160 421 152 335Z"/></clipPath>
+</defs>
+<g id="headRig">
+<!-- hair silhouette behind head -->
+<path id="hairBack" fill="#342b28" stroke="#211e1c" stroke-width="3" d="M105 260 Q80 116 174 58 Q258 7 342 62 Q420 119 394 275 Q410 365 376 422 Q355 455 337 438 L350 368 Q321 422 287 443 Q250 459 213 442 Q164 422 143 375 L154 440 Q113 451 91 400 Q68 348 105 260Z"/>
+<!-- neck and clothing -->
+<path fill="#c99f8e" stroke="#302a27" stroke-width="3" d="M208 405 L207 492 L293 492 L291 405Z"/>
+<path fill="#171918" stroke="#292725" stroke-width="4" d="M120 476 Q166 450 207 454 L250 500 L293 454 Q338 450 380 476 L442 620H58Z"/>
+<path fill="#242624" stroke="#393a36" stroke-width="3" d="M120 476 L207 454 L250 500 L293 454 L380 476 L405 620H95Z"/>
+<path fill="none" stroke="#55534d" stroke-width="2" d="M207 455 L250 500 L293 455"/>
+<!-- ears -->
+<path fill="#d4ad9b" stroke="#342b28" stroke-width="3" d="M151 267 Q116 237 111 279 Q110 328 151 344Z M349 267 Q384 237 389 279 Q390 328 349 344Z"/>
+<path fill="none" stroke="#9b7567" stroke-width="3" d="M139 282 Q126 271 130 307 Q136 321 145 316 M361 282 Q374 271 370 307 Q364 321 355 316"/>
+<!-- face -->
+<path id="face" fill="#d9b5a2" stroke="#342b28" stroke-width="3.2" d="M145 185 Q145 104 250 91 Q355 104 355 185 L348 335 Q340 421 250 451 Q160 421 152 335Z"/>
+<!-- cheek and jaw shading -->
+<path fill="#b98f80" opacity=".22" d="M152 317 Q177 389 250 423 Q323 389 348 317 L340 365 Q316 429 250 451 Q184 429 160 365Z"/>
+<g id="features">
+<!-- brows -->
+<path id="browL" d="M174 226 Q202 208 231 221" fill="none" stroke="#493a34" stroke-width="10" stroke-linecap="round"/>
+<path id="browR" d="M269 221 Q299 208 326 226" fill="none" stroke="#493a34" stroke-width="10" stroke-linecap="round"/>
+<!-- eye whites -->
+<g id="eyeL"><path class="eyeWhite" d="M166 263 Q198 235 235 263 Q201 292 166 263Z" fill="#eee7df" stroke="#51423c" stroke-width="2.5"/><ellipse class="iris" cx="201" cy="263" rx="13" ry="16" fill="#777d70"/><ellipse class="pupil" cx="201" cy="264" rx="6" ry="9" fill="#292c27"/><circle cx="196" cy="256" r="3.5" fill="#f5f0e8"/><path d="M166 263 Q198 235 235 263" fill="none" stroke="#443832" stroke-width="3"/></g>
+<g id="eyeR"><path class="eyeWhite" d="M265 263 Q302 235 334 263 Q300 292 265 263Z" fill="#eee7df" stroke="#51423c" stroke-width="2.5"/><ellipse class="iris" cx="300" cy="263" rx="13" ry="16" fill="#777d70"/><ellipse class="pupil" cx="300" cy="264" rx="6" ry="9" fill="#292c27"/><circle cx="295" cy="256" r="3.5" fill="#f5f0e8"/><path d="M265 263 Q302 235 334 263" fill="none" stroke="#443832" stroke-width="3"/></g>
+<!-- nose -->
+<path d="M249 265 Q244 306 231 332 Q248 343 267 332" fill="none" stroke="#a47d6d" stroke-width="3" stroke-linecap="round"/>
+<path d="M230 333 Q249 346 269 332" fill="none" stroke="#6d5148" stroke-width="3"/>
+<path d="M235 337 Q240 343 245 339 M255 339 Q261 343 265 337" fill="none" stroke="#72544b" stroke-width="2"/>
+<!-- mouth -->
+<g id="mouth"><path id="upperLip" d="M211 377 Q230 371 249 376 Q269 371 289 377 Q270 386 250 384 Q230 386 211 377Z" fill="#9f6f68" stroke="#493934" stroke-width="2"/><path id="lowerLip" d="M211 378 Q250 392 289 378 Q279 401 250 402 Q221 401 211 378Z" fill="#bd8d83" stroke="#493934" stroke-width="2"/><path d="M215 379 Q250 384 285 379" fill="none" stroke="#513b36" stroke-width="2"/></g>
+</g>
+<!-- hair front / parted layers -->
+<path fill="#342b28" stroke="#211e1c" stroke-width="3" d="M105 263 Q82 126 174 58 Q228 21 280 43 Q343 42 381 111 Q347 88 315 93 Q278 97 250 137 Q225 106 187 111 Q140 119 122 180Z"/>
+<path fill="#403430" stroke="#211e1c" stroke-width="2.5" d="M106 259 Q111 153 173 92 Q208 59 250 70 Q221 88 205 130 Q174 159 161 207 Q145 243 146 304 L135 373 Q104 351 106 259Z"/>
+<path fill="#403430" stroke="#211e1c" stroke-width="2.5" d="M250 70 Q316 49 365 112 Q390 150 390 245 Q385 302 367 360 L354 305 Q359 220 332 162 Q306 117 250 70Z"/>
+<path d="M126 174 Q177 77 249 76 Q313 75 364 146 M145 212 Q172 133 235 101 M264 96 Q326 104 355 181" fill="none" stroke="#5a4941" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<path d="M249 77 Q253 111 250 158" fill="none" stroke="#201d1b" stroke-width="2" opacity=".7"/>
+<!-- glasses independent -->
+<g id="glasses" fill="none" stroke="#171d1d" stroke-width="7" stroke-linejoin="round">
+<path d="M151 247 Q196 232 239 247 L236 282 Q197 297 160 281Z"/>
+<path d="M261 247 Q304 232 349 247 L340 281 Q303 297 264 282Z"/>
+<path d="M239 255 Q250 247 261 255" stroke-width="6"/>
+<path d="M151 251 L132 245 M349 251 L369 245" stroke-width="5"/>
+<path d="M158 250 Q194 240 232 251 M268 251 Q306 240 342 250" stroke="#35bac5" stroke-width="2.5" opacity=".9"/>
+</g>
+</g>
+</svg>
+</div>
+</section>
+<aside class="side">
+<section class="group"><h2>02 / Expressions</h2><div class="buttons" id="presets">
+<button class="btn active" data-preset="neutral">Neutral</button><button class="btn" data-preset="smile">Small smile</button><button class="btn" data-preset="sad">Sad</button><button class="btn" data-preset="angry">Focused</button><button class="btn" data-preset="surprise">Surprised</button><button class="btn" data-preset="blink">Blink</button>
+</div></section>
+<section class="group"><h2>03 / Face controls</h2>
+<div class="control"><label for="gazeX">Eye gaze / horizontal</label><output id="gazeXOut">0</output><input id="gazeX" type="range" min="-10" max="10" value="0"></div>
+<div class="control"><label for="gazeY">Eye gaze / vertical</label><output id="gazeYOut">0</output><input id="gazeY" type="range" min="-7" max="7" value="0"></div>
+<div class="control"><label for="blink">Blink</label><output id="blinkOut">0%</output><input id="blink" type="range" min="0" max="100" value="0"></div>
+<div class="control"><label for="brow">Brow tension</label><output id="browOut">0</output><input id="brow" type="range" min="-10" max="10" value="0"></div>
+<div class="control"><label for="mouthOpen">Mouth opening</label><output id="mouthOpenOut">0%</output><input id="mouthOpen" type="range" min="0" max="100" value="0"></div>
+<div class="control"><label for="smile">Mouth corner</label><output id="smileOut">0</output><input id="smile" type="range" min="-10" max="10" value="0"></div>
+</section>
+<section class="group"><h2>04 / Head & accessories</h2>
+<div class="control"><label for="tilt">Head tilt</label><output id="tiltOut">0°</output><input id="tilt" type="range" min="-15" max="15" value="0"></div>
+<div class="toggle"><label for="showGlasses">Glasses / Wapalette × Miku</label><input id="showGlasses" type="checkbox" checked></div>
+<div class="toggle"><label for="showHair">Hair front layer</label><input id="showHair" type="checkbox" checked></div>
+<div class="toggle"><label for="showGuides">Construction guides</label><input id="showGuides" type="checkbox"></div>
+</section>
+<section class="group"><h2>05 / Lip sync</h2><select id="viseme"><option value="rest">Rest / closed</option><option value="A">A — open</option><option value="I">I — wide</option><option value="U">U — rounded</option><option value="E">E — spread</option><option value="O">O — round</option><option value="FV">F / V</option><option value="L">L</option><option value="MBP">M / B / P</option></select></section>
+<section class="group"><h2>06 / View & export</h2><div class="buttons"><button class="btn" id="reset">Reset rig</button><button class="btn primary" id="export">Export SVG</button></div></section>
+</aside>
+</main>
+<footer class="foot"><span>ELI_LAB / FACE PUPPET SYSTEM</span><span class="status" id="status">● READY — LIVE SVG RIG</span><span>REFERENCE PROPORTIONS / V0.2</span></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const ids=["gazeX","gazeY","blink","brow","mouthOpen","smile","tilt"];
+const defaults={gazeX:0,gazeY:0,blink:0,brow:0,mouthOpen:0,smile:0,tilt:0};
+function setVal(id,v){$(id).value=v;$(id).dispatchEvent(new Event("input"))}
+function apply(){
+const gx=+$("gazeX").value,gy=+$("gazeY").value,bl=+$("blink").value/100,br=+$("brow").value,op=+$("mouthOpen").value/100,sm=+$("smile").value,tilt=+$("tilt").value;
+$("eyeL").setAttribute("transform","translate("+gx+" "+gy+")");$("eyeR").setAttribute("transform","translate("+gx+" "+gy+")");
+document.querySelectorAll(".eyeWhite").forEach(el=>el.setAttribute("transform","scale(1 "+Math.max(.06,1-bl)+")"));
+document.querySelectorAll("#eyeL .iris,#eyeR .iris,#eyeL .pupil,#eyeR .pupil").forEach(el=>el.setAttribute("transform","translate("+gx+" "+gy+")"));
+$("browL").setAttribute("transform","translate(0 "+(-br*.75)+")");$("browR").setAttribute("transform","translate(0 "+(-br*.75)+")");
+$("browL").setAttribute("d","M174 "+(226+br*.35)+" Q202 "+(208-br*.7)+" 231 "+(221+br*.35));
+$("browR").setAttribute("d","M269 "+(221+br*.35)+" Q299 "+(208-br*.7)+" 326 "+(226+br*.35));
+$("mouth").setAttribute("transform","translate(0 "+(-sm*.65)+") scale(1 "+(1+op*1.8)+")");
+$("headRig").setAttribute("transform","rotate("+tilt+" 250 310)");
+$("glasses").style.display=$("showGlasses").checked?"":"none";
+document.querySelectorAll("#hairFront").forEach(el=>el.style.display=$("showHair").checked?"":"none");
+$("gazeXOut").textContent=gx;$("gazeYOut").textContent=gy;$("blinkOut").textContent=Math.round(bl*100)+"%";$("browOut").textContent=br;$("mouthOpenOut").textContent=Math.round(op*100)+"%";$("smileOut").textContent=sm;$("tiltOut").textContent=tilt+"°";
+}
+ids.forEach(id=>$(id).addEventListener("input",apply));
+["showGlasses","showHair"].forEach(id=>$(id).addEventListener("change",apply));
+const presets={neutral:{},smile:{smile:5,mouthOpen:5},sad:{brow:-5,smile:-5},angry:{brow:8,smile:-2},surprise:{brow:-8,mouthOpen:65},blink:{blink:100}};
+function preset(name){ids.forEach(id=>setVal(id,defaults[id]));Object.entries(presets[name]).forEach(([id,v])=>setVal(id,v));document.querySelectorAll("[data-preset]").forEach(b=>b.classList.toggle("active",b.dataset.preset===name))}
+$("presets").addEventListener("click",e=>{const b=e.target.closest("[data-preset]");if(b)preset(b.dataset.preset)});
+const visemes={rest:[0,0],A:[85,0],I:[25,7],U:[38,-5],E:[30,6],O:[72,-4],FV:[12,-2],L:[28,2],MBP:[0,0]};
+$("viseme").addEventListener("change",e=>{const v=visemes[e.target.value];setVal("mouthOpen",v[0]);setVal("smile",v[1])});
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===b));$("status").textContent="● VIEW SELECTED — "+b.dataset.view.toUpperCase()+" (GEOMETRY PASS NEXT)"}));
+$("showGuides").addEventListener("change",e=>{$("puppet").style.background=e.target.checked?"linear-gradient(90deg,transparent 49.8%,#35bac566 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#35bac566 50%,transparent 50.2%)":"none"});
+$("reset").addEventListener("click",()=>{preset("neutral");$("viseme").value="rest";$("showGlasses").checked=true;$("showHair").checked=true;apply();$("status").textContent="● RIG RESET"});
+$("export").addEventListener("click",()=>{const svg=$("puppet").cloneNode(true);svg.setAttribute("xmlns","http://www.w3.org/2000/svg");svg.querySelectorAll("[style]").forEach(el=>el.removeAttribute("style"));const blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="eli-lab-face-rig.svg";a.click();URL.revokeObjectURL(a.href);$("status").textContent="● SVG EXPORTED"});
+apply();
+</script>
+</body></html>
